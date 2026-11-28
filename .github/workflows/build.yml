@@ -36,23 +36,12 @@ jobs:
           - arch: x86_64
             love_version: "11.5"
             image: love-11.5-x86_64.AppImage
-          - arch: x86
-            love_version: "11.3"
-            image: love-11.3-i686.AppImage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: game-love
           path: .
-
-      - name: Retarget package for LÖVE 11.3
-        if: matrix.arch == 'x86'
-        run: |
-          mkdir -p pkg
-          cp -r main.lua conf.lua src pkg/
-          sed -i 's/t.version = "11.4"/t.version = "11.3"/' pkg/conf.lua
-          (cd pkg && zip -qr "$GITHUB_WORKSPACE/game.love" .)
 
       - name: Bundle from AppImage
         run: |
@@ -119,15 +108,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: x86
-            love_version: "11.5"
-            archive: love-11.5-win32.zip
-          - arch: x86_64
-            love_version: "11.5"
-            archive: love-11.5-win64.zip
           - arch: xp-x86
             love_version: "0.10.2"
             archive: love-0.10.2-win32.zip
+          - arch: x86_64
+            love_version: "11.5"
+            archive: love-11.5-win64.zip
     runs-on: windows-latest
     defaults:
       run:
