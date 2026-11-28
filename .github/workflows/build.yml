@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install LuaJIT
         run: |
@@ -28,14 +28,14 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Create game.love
         run: |
           mkdir -p build
           zip -qr build/game.love . -x '.git/*' '.github/*' 'build/*' 'dist/*' 'tests/*'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: game-love
           path: build/game.love
@@ -52,7 +52,7 @@ jobs:
             image: love-11.5-x86_64.AppImage
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: game-love
           path: .
@@ -78,7 +78,7 @@ jobs:
           chmod +x bundle/run.sh
           tar czf "dist/mysterious-library-linux-${{ matrix.arch }}.tar.gz" -C bundle .
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bundle-linux-${{ matrix.arch }}
           path: dist/*
@@ -88,7 +88,7 @@ jobs:
     needs: package
     runs-on: macos-15
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: game-love
           path: .
@@ -110,7 +110,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent love.app \
             dist/mysterious-library-macos-arm64.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bundle-macos-arm64
           path: dist/*
@@ -133,7 +133,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: game-love
           path: .
@@ -168,7 +168,7 @@ jobs:
           (cd "$GAME_DIR" && 7z a -tzip \
             "$GITHUB_WORKSPACE/dist/mysterious-library-windows-${{ matrix.arch }}.zip" . >/dev/null)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bundle-windows-${{ matrix.arch }}
           path: dist/*
@@ -181,7 +181,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: bundle-*
           path: dist
