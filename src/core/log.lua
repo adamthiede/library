@@ -10,8 +10,4 @@ function Log:add(text, color)
     while #self.entries > self.capacity do table.remove(self.entries, 1) end
 end
 
-function Log:clear()
-    self.entries = {}
-end
-
 return Log

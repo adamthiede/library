@@ -23,11 +23,6 @@ local function describe(object)
         .. def.name .. ". " .. (object.note or def.note)
 end
 
-local function clearHint(ctx)
-    ctx.hintSteps = 0
-    ctx.hintDx, ctx.hintDy = nil, nil
-end
-
 function Actions.tryStep(ctx, dx, dy)
     local player, level = ctx.player, ctx.level
     local nx, ny = player.x + dx, player.y + dy
@@ -49,7 +44,7 @@ function Actions.tryStep(ctx, dx, dy)
 
     if ctx.hintSteps and ctx.hintSteps > 0 then
         ctx.hintSteps = ctx.hintSteps - 1
-        if ctx.hintSteps <= 0 then clearHint(ctx) end
+        if ctx.hintSteps <= 0 then ctx:clearHint() end
     end
 
     local object = level:sceneryAt(player.x, player.y)
@@ -57,12 +52,12 @@ function Actions.tryStep(ctx, dx, dy)
 
     local tile = level.grid:get(player.x, player.y)
     if tile == Tiles.STAIRS then
-        clearHint(ctx)
+        ctx:clearHint()
         ctx.floor = ctx.floor + 1
         ctx.needsFloor = true
         ctx.log:add("Down to floor " .. ctx.floor .. ".", { 0.25, 0.45, 0.65 })
     elseif tile == Tiles.BOOK then
-        clearHint(ctx)
+        ctx:clearHint()
         ctx.won = true
         ctx.log:add("There it is: " .. ctx.book.title .. "!", { 0.9, 0.35, 0.65 })
     end

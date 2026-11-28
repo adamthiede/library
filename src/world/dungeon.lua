@@ -62,7 +62,7 @@ local function farthestRoom(grid, rooms, entry)
         local d = distance[grid:index(room.cx, room.cy)] or -1
         if d > bestDistance then bestRoom, bestDistance = room, d end
     end
-    return bestRoom, bestDistance
+    return bestRoom
 end
 
 function Dungeon.generate(width, height, rng, options)
@@ -105,7 +105,7 @@ function Dungeon.generate(width, height, rng, options)
     end
 
     local entry = { x = rooms[1].cx, y = rooms[1].cy }
-    local goalRoom, goalDistance = farthestRoom(grid, rooms, entry)
+    local goalRoom = farthestRoom(grid, rooms, entry)
     local goal = { x = goalRoom.cx, y = goalRoom.cy }
     local goalTile = final and Tiles.BOOK or Tiles.STAIRS
     grid:set(goal.x, goal.y, goalTile)
@@ -116,8 +116,6 @@ function Dungeon.generate(width, height, rng, options)
         entry = entry,
         goal = goal,
         goalTile = goalTile,
-        goalDistance = goalDistance,
-        final = final,
     }
 end
 

@@ -1,5 +1,5 @@
 function love.conf(t)
-    t.version = "11.4"
+    t.version = "11.5"
     t.window.title = "The Mysterious Library"
     t.window.width = 960
     t.window.height = 640

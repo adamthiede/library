@@ -22,8 +22,6 @@ local function lineOfSight(grid, x0, y0, x1, y1)
     end
 end
 
-FOV.lineOfSight = lineOfSight
-
 function FOV.compute(grid, ox, oy, radius, visible)
     visible = visible or {}
     for key in pairs(visible) do visible[key] = nil end

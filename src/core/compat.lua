@@ -2,13 +2,10 @@
 -- 0.9.x takes 0-255 color components and clears with the background color;
 -- 11.x takes 0-1 components and accepts color arguments to clear(). The game
 -- is written against 11.x, so adapt only those calls on the legacy runtime.
-local Compat = { legacy = false }
-
 local major = 0
 if love.getVersion then major = love.getVersion() end
 
 if major < 10 then
-	Compat.legacy = true
 	local graphics = love.graphics
 	local setColor = graphics.setColor
 	local setBackgroundColor = graphics.setBackgroundColor
@@ -46,5 +43,3 @@ if major < 10 then
 		return clear()
 	end
 end
-
-return Compat
