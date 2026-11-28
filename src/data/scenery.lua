@@ -142,7 +142,7 @@ local Scenery = {
 		article = "a",
 		glyph = "T",
 		color = { 0.12, 0.45, 0.4 },
-		note = "Expired sometime during the last century, probably."
+		note = "For the Portland Metro area."
 	},
 	{
 		id = "gum_wrapper",
