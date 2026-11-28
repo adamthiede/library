@@ -129,7 +129,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p pkg
-          cp -r main.lua conf.lua src pkg/
+          7z x -y "$GITHUB_WORKSPACE/game.love" -opkg >/dev/null
           sed -i 's/t.version = "11.4"/t.version = "0.10.2"/' pkg/conf.lua
           rm -f "$GITHUB_WORKSPACE/game.love"
           (cd pkg && 7z a -tzip "$GITHUB_WORKSPACE/game.love" . >/dev/null)
