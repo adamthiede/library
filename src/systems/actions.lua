@@ -31,14 +31,14 @@ function Actions.tryStep(ctx, dx, dy)
 
     local librarian = level.librarian
     if librarian and librarian.x == nx and librarian.y == ny then
-        ctx.log:add('Librarian: "Ssh!"', { 0.3, 0.1, 0.5 })
+        librarian:shush(ctx)
         return false
     end
 
     player:move(dx, dy)
     if librarian then
         librarian:notice(player, ctx)
-        librarian:wander(level, player)
+        librarian:wander(level, player, ctx)
     end
     level:updateFOV(player.x, player.y, player.sight)
 

@@ -196,7 +196,7 @@ test("dungeon places a reachable goal and no dead fields", function()
 	eq(final.goalTile, Tiles.BOOK)
 end)
 
-test("librarian stays in her room and calls out once", function()
+test("librarian stays in her room and bumps into the player", function()
 	local level = Level.new(48, 30, RNG.new(777),
 		{ final = false, maxRooms = 14, scenery = 5 })
 	local librarian = level.librarian
@@ -220,22 +220,36 @@ test("librarian stays in her room and calls out once", function()
 
 	local player = { x = spot.x, y = spot.y }
 	local log = Log.new(5)
-	librarian:notice(player, { log = log })
-	eq(#log.entries, 1)
-	ok(log.entries[1].text:find("Over here", 1, true), "missing contact message")
-	librarian:notice(player, { log = log })
-	eq(#log.entries, 1, "contact repeated")
+	local ctx = { log = log }
+	librarian:notice(player, ctx)
+	eq(#log.entries, 0, "librarian called out")
 
+	local beside = nil
+	for _, neighbor in ipairs(level.grid:neighbors(spot.x, spot.y)) do
+		if inRoom(room, neighbor.x, neighbor.y)
+			and level:isWalkable(neighbor.x, neighbor.y)
+			and not level:sceneryAt(neighbor.x, neighbor.y)
+			and not (neighbor.x == level.goal.x and neighbor.y == level.goal.y) then
+			beside = neighbor
+			break
+		end
+	end
+	ok(beside ~= nil, "no free neighbor beside player")
+
+	librarian.x, librarian.y = beside.x, beside.y
+	eq(librarian:wander(level, player, ctx), false, "librarian did not bump")
+	eq(librarian.x, beside.x, "librarian moved onto player")
+	eq(librarian.y, beside.y, "librarian moved onto player")
+	eq(#log.entries, 1, "missing bump message")
+	ok(log.entries[1].text:find("Ssh", 1, true), "missing bump message")
+
+	player.x, player.y = 1000, 1000
+	librarian:notice(player, ctx)
+	eq(librarian.contacted, false, "contact did not reset after leaving")
 	for _ = 1, 50 do
 		librarian:wander(level, player)
 		ok(inRoom(room, librarian.x, librarian.y), "librarian left her room")
 	end
-
-	player.x, player.y = 1000, 1000
-	librarian:notice(player, { log = log })
-	player.x, player.y = spot.x, spot.y
-	librarian:notice(player, { log = log })
-	eq(#log.entries, 2, "contact did not reset after leaving")
 end)
 
 test("actions handle walls, stairs, book, hint, and librarian", function()
