@@ -141,9 +141,16 @@ jobs:
           curl -fsSL -o love.zip \
             "https://github.com/love2d/love/releases/download/${{ matrix.love_version }}/${{ matrix.archive }}"
           7z x -y love.zip -ogame >/dev/null
-          cat game/love.exe game.love > game/mysterious-library.exe
-          rm game/love.exe
-          7z a -tzip "dist/mysterious-library-windows-${{ matrix.arch }}.zip" ./game/* >/dev/null
+          LOVE_EXE=$(find game -type f -iname love.exe -print -quit)
+          if [ -z "$LOVE_EXE" ]; then
+            echo "love.exe not found in LÖVE archive" >&2
+            exit 1
+          fi
+          GAME_DIR=$(dirname "$LOVE_EXE")
+          cat "$LOVE_EXE" game.love > "$GAME_DIR/mysterious-library.exe"
+          rm -f "$LOVE_EXE"
+          (cd "$GAME_DIR" && 7z a -tzip \
+            "$GITHUB_WORKSPACE/dist/mysterious-library-windows-${{ matrix.arch }}.zip" . >/dev/null)
 
       - uses: actions/upload-artifact@v4
         with:
