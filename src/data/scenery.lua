@@ -229,7 +229,7 @@ local Scenery = {
 		name = "quill pen",
 		article = "a",
 		glyph = "q",
-		color = { 0.25, 0.25, 0.28 },
+		color = { 0.45, 0.28, 0.12 },
 		note = "What animal is this from?"
 	},
 	{
@@ -237,7 +237,7 @@ local Scenery = {
 		name = "ink pot",
 		article = "an",
 		glyph = "i",
-		color = { 1, 1, 1 },
+		color = { 0, 0, 0 },
 		note = "It's missing the quill pen."
 	},
 }
