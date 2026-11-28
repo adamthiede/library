@@ -224,6 +224,22 @@ local Scenery = {
 		color = { 0.25, 0.25, 0.28 },
 		note = "There's a long story to this one I bet."
 	},
+	{
+		id = "quill",
+		name = "quill pen",
+		article = "a",
+		glyph = "q",
+		color = { 0.25, 0.25, 0.28 },
+		note = "What animal is this from?"
+	},
+	{
+		id = "inkpot",
+		name = "ink pot",
+		article = "an",
+		glyph = "i",
+		color = { 1, 1, 1 },
+		note = "It's missing the quill pen."
+	},
 }
 
 function Scenery.pick(rng)

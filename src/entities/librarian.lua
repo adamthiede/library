@@ -7,12 +7,18 @@ local function inRoom(room, x, y)
 			and y >= room.y and y <= room.y + room.h - 1)
 end
 
-local function isFree(level, x, y, player, room)
+local function isFree(level, x, y, room)
 	return inRoom(room, x, y)
 		and level:isWalkable(x, y)
 		and not (x == level.goal.x and y == level.goal.y)
-		and not (x == player.x and y == player.y)
 		and not level:sceneryAt(x, y)
+end
+
+local SUSH_TEXT = 'Librarian: "Ssh!"'
+local SUSH_COLOR = { 0.3, 0.1, 0.5 }
+
+function Librarian:shush(ctx)
+	ctx.log:add(SUSH_TEXT, SUSH_COLOR)
 end
 
 function Librarian.new(x, y, rng, room)
@@ -31,8 +37,8 @@ function Librarian:sees(player)
 	return self.room ~= nil and inRoom(self.room, player.x, player.y)
 end
 
--- Call out once when the player comes into her room; reset when they leave.
-function Librarian:notice(player, ctx)
+-- Track whether the player is in her room; no callout.
+function Librarian:notice(player)
 	if not self:sees(player) then
 		self.contacted = false
 		return false
@@ -40,14 +46,15 @@ function Librarian:notice(player, ctx)
 	if self.contacted then return false end
 
 	self.contacted = true
-	ctx.log:add('Librarian: "Over here!"', { 0.3, 0.1, 0.5 })
 	return true
 end
 
-function Librarian:wander(level, player)
+function Librarian:wander(level, player, ctx)
 	local options = {}
 	for _, spot in ipairs(level.grid:neighbors(self.x, self.y)) do
-		if isFree(level, spot.x, spot.y, player, self.room) then
+		local isPlayer = spot.x == player.x and spot.y == player.y
+		if isFree(level, spot.x, spot.y, self.room)
+			and (not isPlayer or self:sees(player)) then
 			table.insert(options, spot)
 		end
 	end
@@ -71,6 +78,11 @@ function Librarian:wander(level, player)
 	end
 
 	nextSpot = nextSpot or self.rng:pick(options)
+	if nextSpot.x == player.x and nextSpot.y == player.y then
+		if ctx then self:shush(ctx) end
+		return false
+	end
+
 	self.x, self.y = nextSpot.x, nextSpot.y
 	return true
 end
