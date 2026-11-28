@@ -8,6 +8,11 @@ local RNG = require("src.core.rng")
 local Scenery = require("src.data.scenery")
 local Librarian = require("src.entities.librarian")
 
+local function randomSpot(room, rng)
+    return rng:int(room.x + 1, room.x + room.w - 2),
+        rng:int(room.y + 1, room.y + room.h - 2)
+end
+
 function Level.new(width, height, rng, options)
     options = options or {}
     local generated = Dungeon.generate(width, height, rng, options)
@@ -17,7 +22,6 @@ function Level.new(width, height, rng, options)
         entry = generated.entry,
         goal = generated.goal,
         goalTile = generated.goalTile,
-        final = generated.final,
         rng = rng,
         scenery = {},
         librarian = nil,
@@ -46,8 +50,7 @@ function Level:placeScenery(count)
     for _ = 1, count do
         local room = self.rng:pick(self.rooms)
         for _ = 1, 30 do
-            local x = self.rng:int(room.x + 1, room.x + room.w - 2)
-            local y = self.rng:int(room.y + 1, room.y + room.h - 2)
+            local x, y = randomSpot(room, self.rng)
             if self:isWalkable(x, y)
                 and self.grid:get(x, y) ~= Tiles.BOOK
                 and self.grid:get(x, y) ~= Tiles.STAIRS
@@ -66,8 +69,7 @@ function Level:placeLibrarian()
     local rng = RNG.new(self.rng:int(1, 2147483646))
     for _ = 1, 200 do
         local room = self.rng:pick(self.rooms)
-        local x = self.rng:int(room.x + 1, room.x + room.w - 2)
-        local y = self.rng:int(room.y + 1, room.y + room.h - 2)
+        local x, y = randomSpot(room, self.rng)
         if self:isWalkable(x, y)
             and not (x == self.entry.x and y == self.entry.y)
             and not (x == self.goal.x and y == self.goal.y)

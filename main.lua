@@ -12,19 +12,25 @@ local LEVEL_SIZES = {
 }
 local REPEAT_DELAY = 0.24
 local REPEAT_INTERVAL = 0.10
+local LOG_CAPACITY = 7
 
 local states = States.new()
 local ctx = {
 	seed = 0,
 	seedInput = "",
 	rng = RNG.new(os.time()),
-	log = Log.new(7),
+	log = Log.new(LOG_CAPACITY),
 	floor = 1,
 	levelSize = "small",
 	totalFloors = 1,
 	needsFloor = false,
 	won = false,
 }
+
+function ctx:clearHint()
+	self.hintSteps = 0
+	self.hintDx, self.hintDy = nil, nil
+end
 
 function ctx:newRun(seed)
 	self.seed = seed or os.time()
@@ -35,7 +41,7 @@ function ctx:newRun(seed)
 	self.floor = 1
 	self.needsFloor = false
 	self.won = false
-	self.log = Log.new(7)
+	self.log = Log.new(LOG_CAPACITY)
 	self.player = Explorer.new(1, 1)
 	self.level = nil
 	self.log:add("Welcome to the Mysterious Library. Start searching.",
@@ -47,14 +53,12 @@ function ctx:buildFloor()
 	local size = LEVEL_SIZES[self.levelSize] or LEVEL_SIZES.small
 	self.level = Level.new(size.width, size.height, self.rng, {
 		final = self.floor == self.totalFloors,
-		floor = self.floor,
 		maxRooms = size.rooms,
 		scenery = size.scenery,
 	})
 	self.player.x, self.player.y = self.level.entry.x, self.level.entry.y
 	self.level:updateFOV(self.player.x, self.player.y, self.player.sight)
-	self.hintSteps = 0
-	self.hintDx, self.hintDy = nil, nil
+	self:clearHint()
 end
 
 states:register("menu", require("src.states.menu"))

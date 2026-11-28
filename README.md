@@ -39,7 +39,7 @@ src/world/            tile definitions, library generator, level container
 src/entities/         the explorer and the librarian
 src/systems/          movement and floor transitions
 src/states/           menu, game, victory screens
-src/ui/               renderer, HUD, layout constants
+src/ui/               renderer, HUD, centered text, layout constants
 src/data/             book and scenery definitions
 ```
 

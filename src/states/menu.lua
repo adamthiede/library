@@ -1,10 +1,5 @@
 local Menu = {}
-
-local function centered(text, font, y, color)
-	love.graphics.setFont(font)
-	love.graphics.setColor(color or { 0.16, 0.14, 0.13 })
-	love.graphics.printf(text, 0, y, love.graphics.getWidth(), "center")
-end
+local centered = require("src.ui.centered").draw
 
 function Menu:enter(ctx)
 	ctx.seedInput = ""
