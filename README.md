@@ -12,7 +12,9 @@ love .
 
 ## Downloads
 
-GitHub Actions builds fused bundles for Linux (x86, x86_64), macOS (arm64), and Windows (x86, x86_64, plus a Windows XP x86 build on LÖVE 0.10.2). Bundles are attached to each published release; pull requests expose them as workflow artifacts. Linux bundles are `tar.gz` archives containing a `run.sh` launcher.
+GitHub Actions builds fused bundles for Linux (x86_64), macOS (arm64), and Windows (x86_64, plus a Windows XP x86 build on LÖVE 0.9.2). Bundles are attached to each published release; pull requests expose them as workflow artifacts. Linux bundles are `tar.gz` archives containing a `run.sh` launcher.
+
+The XP build uses LÖVE 0.9.2 because 0.10+ requires OpenGL 2.1. 0.9.2 runs on OpenGL 1.3-era hardware such as the Intel 845G. `src/core/compat.lua` adapts the 0-1 colors and `love.graphics.clear(color)` calls used by the game to the 0-255 / background-color API of that runtime.
 
 ## Goal and controls
 

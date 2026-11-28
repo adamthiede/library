@@ -1,3 +1,4 @@
+require("src.core.compat")
 local States = require("src.core.states")
 local RNG = require("src.core.rng")
 local Log = require("src.core.log")

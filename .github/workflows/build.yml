@@ -109,8 +109,8 @@ jobs:
       matrix:
         include:
           - arch: xp-x86
-            love_version: "0.10.2"
-            archive: love-0.10.2-win32.zip
+            love_version: "0.9.2"
+            archive: love-0.9.2-win32.zip
           - arch: x86_64
             love_version: "11.5"
             archive: love-11.5-win64.zip
@@ -124,13 +124,15 @@ jobs:
           name: game-love
           path: .
 
-      - name: Retarget package for LÖVE 0.10.2
-        if: matrix.love_version == '0.10.2'
+      - name: Retarget package for LÖVE 0.9.2
+        if: matrix.love_version == '0.9.2'
         run: |
           set -euo pipefail
           mkdir -p pkg
           7z x -y "$GITHUB_WORKSPACE/game.love" -opkg >/dev/null
-          sed -i 's/t.version = "11.4"/t.version = "0.10.2"/' pkg/conf.lua
+          sed -i 's/t.version = "11.4"/t.version = "0.9.2"/' pkg/conf.lua
+          grep -q 't.version = "0.9.2"' pkg/conf.lua
+          test -f pkg/src/core/compat.lua
           rm -f "$GITHUB_WORKSPACE/game.love"
           (cd pkg && 7z a -tzip "$GITHUB_WORKSPACE/game.love" . >/dev/null)
 
