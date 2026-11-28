@@ -1,5 +1,6 @@
 local Menu = {}
 local centered = require("src.ui.centered").draw
+local Theme = require("src.ui.theme")
 
 function Menu:enter(ctx)
 	ctx.seedInput = ""
@@ -7,18 +8,18 @@ function Menu:enter(ctx)
 end
 
 function Menu:draw(ctx)
-	love.graphics.clear(1, 0.99, 0.96)
-	centered("The Mysterious Library", ctx.fontTitle, 120, { 0.26, 0.1, 0.34 })
+	love.graphics.clear(Theme.color("background"))
+	centered("The Mysterious Library", ctx.fontTitle, 120, Theme.color("title"))
 	centered("Search for a lost book.", ctx.fontSmall, 190)
 	centered("The book is 5 - 10 staircases down.", ctx.fontSmall, 216)
 	centered("Level size: " .. ctx.levelSize .. "  (s = small, l = large)",
-		ctx.fontSmall, 248, { 0.1, 0.28, 0.5 })
-	centered("Press Enter to begin!", ctx.font, 290, { 0.08, 0.35, 0.14 })
+		ctx.fontSmall, 248, Theme.color("info"))
+	centered("Press Enter to begin!", ctx.font, 290, Theme.color("success"))
 	love.graphics.setFont(ctx.fontSmall)
-	love.graphics.setColor(0.28, 0.12, 0.5)
+	love.graphics.setColor(Theme.color("seed"))
 	love.graphics.print("Seed: " .. (ctx.seedInput ~= "" and ctx.seedInput or "random"),
 		16, love.graphics.getHeight() - 26)
-	love.graphics.setColor(1, 1, 1)
+	love.graphics.setColor(Theme.color("white"))
 end
 
 function Menu:keypressed(ctx, states, key)

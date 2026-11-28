@@ -2,13 +2,14 @@ local Game = {}
 local Actions = require("src.systems.actions")
 local Renderer = require("src.ui.renderer")
 local Hud = require("src.ui.hud")
+local Theme = require("src.ui.theme")
 
 function Game:enter(ctx)
     if not ctx.level then ctx:buildFloor() end
 end
 
 function Game:draw(ctx)
-    love.graphics.clear(1, 0.99, 0.96)
+    love.graphics.clear(Theme.color("background"))
     Renderer.drawWorld(ctx)
     Hud.draw(ctx)
 end

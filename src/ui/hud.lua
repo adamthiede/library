@@ -42,17 +42,17 @@ function Hud.draw(ctx)
 	local lineHeight = 20
 	local helpY = height - 62
 
-	love.graphics.setColor(0.995, 0.985, 0.95)
+	love.graphics.setColor(Theme.color("panel"))
 	love.graphics.rectangle("fill", x, 0, Theme.hudWidth, height)
-	love.graphics.setColor(0.35, 0.28, 0.2)
+	love.graphics.setColor(Theme.color("divider"))
 	love.graphics.line(x, 0, x, height)
-	love.graphics.setColor(1, 1, 1)
+	love.graphics.setColor(Theme.color("white"))
 
 	love.graphics.setFont(ctx.fontSmall)
 	local line = margin
-	local ink = { 0.14, 0.12, 0.11 }
-	local purple = { 0.3, 0.1, 0.5 }
-	local teal = { 0.1, 0.28, 0.5 }
+	local ink = Theme.color("hudInk")
+	local purple = Theme.color("purple")
+	local teal = Theme.color("info")
 	local full = false
 
 	local function label(text, color)
@@ -76,13 +76,16 @@ function Hud.draw(ctx)
 
 	line = line + 8
 	label("-- WHISPERS --")
-	for _, entry in ipairs(ctx.log.entries) do label(entry.text, entry.color) end
+	for _, entry in ipairs(ctx.log.entries) do
+		label(entry.text, Theme.adapt(entry.color))
+	end
 
-	love.graphics.setColor(0.2, 0.17, 0.15)
+	love.graphics.setColor(Theme.color("helpInk"))
 	love.graphics.print("move: WASD/arrows/numpad", x + margin, helpY)
 	love.graphics.print("menu: esc", x + margin, helpY + 16)
-	love.graphics.print("next floor: S | hint: ?", x + margin, helpY + 32)
-	love.graphics.setColor(1, 1, 1)
+	love.graphics.print("Stairs to the next floor: S | hint: ?", x + margin, helpY + 32)
+	--love.graphics.print("theme: t", x + margin, helpY + 48)
+	love.graphics.setColor(Theme.color("white"))
 end
 
 return Hud

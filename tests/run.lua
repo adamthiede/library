@@ -24,7 +24,9 @@ local function eq(actual, expected, message)
 	end
 end
 
-local function makeGraphics()
+local function makeGraphics(width, height)
+	width = width or 960
+	height = height or 640
 	local calls = {}
 	local font = { getWidth = function(_, text) return #tostring(text) * 8 end }
 	local g = { calls = calls, font = font }
@@ -49,14 +51,14 @@ local function makeGraphics()
 	g.pop = record("pop")
 	g.translate = record("translate")
 	g.newFont = function() return font end
-	g.getWidth = function() return 960 end
-	g.getHeight = function() return 640 end
-	g.getDimensions = function() return 960, 640 end
+	g.getWidth = function() return width end
+	g.getHeight = function() return height end
+	g.getDimensions = function() return width, height end
 	return g
 end
 
-local function makeLove(version)
-	local graphics = makeGraphics()
+local function makeLove(version, width, height)
+	local graphics = makeGraphics(width, height)
 	local stub = {
 		getVersion = function() return unpack(version) end,
 		graphics = graphics,
@@ -69,8 +71,8 @@ local function makeLove(version)
 	return stub, graphics
 end
 
-local function withLove(version, fn)
-	local stub, graphics = makeLove(version)
+local function withLove(version, fn, width, height)
+	local stub, graphics = makeLove(version, width, height)
 	local saved = love
 	love = stub
 	package.loaded["src.core.compat"] = nil
@@ -342,6 +344,73 @@ test("centered text helper uses shared defaults", function()
 		eq(graphics.calls[3][4], 42)
 		eq(graphics.calls[3][6], "center")
 	end)
+end)
+
+test("theme starts light and t toggles the palette", function()
+	local Theme = require("src.ui.theme")
+	withLove({ 11, 5, 0, "Mysterious" }, function(stub, graphics)
+		Theme.set("light")
+		dofile("main.lua")
+		love.load()
+		eq(Theme.current, "light")
+		local lightBackground = Theme.color("background")
+		local before = #graphics.calls
+		love.draw()
+		eq(graphics.calls[before + 1][1], "clear")
+		eq(graphics.calls[before + 1][2], lightBackground)
+
+		love.keypressed("t")
+		eq(Theme.current, "dark")
+		ok(Theme.color("background")[1] < 0.2, "dark background is not dark")
+		before = #graphics.calls
+		love.draw()
+		eq(graphics.calls[before + 1][2], Theme.color("background"))
+
+		love.keypressed("return")
+		love.keypressed("t")
+		eq(Theme.current, "light")
+		eq(Theme.color("background"), lightBackground)
+	end)
+	Theme.set("light")
+end)
+
+test("theme adapts authored colors without mutating them", function()
+	local Theme = require("src.ui.theme")
+	Theme.set("light")
+	local tile = { 0.4, 0.24, 0.2 }
+	eq(Theme.adapt(tile), tile)
+	Theme.set("dark")
+	local adapted = Theme.adapt(tile)
+	ok(adapted[1] > tile[1], "dark palette did not lift the color")
+	eq(tile[1], 0.4, "source color was mutated")
+	Theme.set("light")
+end)
+
+test("window starts at the 640x480 minimum and is resizable", function()
+	local env = { love = {} }
+	local chunk = assert(loadfile("conf.lua"))
+	setfenv(chunk, env)
+	chunk()
+	local t = { window = {}, modules = {} }
+	env.love.conf(t)
+	eq(t.window.width, 640)
+	eq(t.window.height, 480)
+	eq(t.window.minwidth, 640)
+	eq(t.window.minheight, 480)
+	eq(t.window.resizable, true)
+end)
+
+test("game draws at minimum and larger window sizes", function()
+	for _, size in ipairs({ { 640, 480 }, { 1280, 800 } }) do
+		withLove({ 11, 5, 0, "Mysterious" }, function(stub, graphics)
+			dofile("main.lua")
+			love.load()
+			love.draw()
+			love.keypressed("return")
+			love.draw()
+			ok(#graphics.calls > 0, "no draw calls at " .. size[1] .. "x" .. size[2])
+		end, size[1], size[2])
+	end
 end)
 
 test("game boots and runs a short headless session", function()

@@ -206,7 +206,7 @@ local Scenery = {
 		article = "a",
 		glyph = "M",
 		color = { 0.2, 0.4, 0.3 },
-		note = "Why is this here?"
+		note = "It's not a map of the library."
 	},
 	{
 		id = "birthday_card",
@@ -222,7 +222,7 @@ local Scenery = {
 		article = "a",
 		glyph = "s",
 		color = { 0.25, 0.25, 0.28 },
-		note = "There's a long story to this one I bet."
+		note = "Looks much longer off of the shoe."
 	},
 	{
 		id = "quill",

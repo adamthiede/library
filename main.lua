@@ -5,6 +5,7 @@ local Log = require("src.core.log")
 local Explorer = require("src.entities.explorer")
 local Level = require("src.world.level")
 local Books = require("src.data.books")
+local Theme = require("src.ui.theme")
 
 local LEVEL_SIZES = {
 	small = { width = 48, height = 30, rooms = 14, scenery = 10 },
@@ -22,6 +23,7 @@ local ctx = {
 	log = Log.new(LOG_CAPACITY),
 	floor = 1,
 	levelSize = "small",
+	theme = "light",
 	totalFloors = 1,
 	needsFloor = false,
 	won = false,
@@ -75,6 +77,8 @@ local function allowsRepeat(state, key)
 end
 
 function love.load()
+	Theme.set("light")
+	ctx.theme = "light"
 	love.keyboard.setKeyRepeat(false)
 	ctx.fontTitle = love.graphics.newFont(48)
 	ctx.font = love.graphics.newFont(18)
@@ -84,6 +88,10 @@ end
 
 function love.keypressed(key, scancode, isrepeat)
 	if isrepeat then return end
+	if key == "t" then
+		ctx.theme = Theme.toggle()
+		return
+	end
 	states:call("keypressed", ctx, key, scancode, isrepeat)
 	if allowsRepeat(states.current, key) then held[key] = { timer = REPEAT_DELAY } end
 	activeState = states.currentName

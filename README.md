@@ -10,6 +10,8 @@ Install Love2D 11.4, then from this directory:
 love .
 ```
 
+The window opens at 640x480, can be resized larger, and cannot shrink below 640x480 so older low-resolution displays remain usable.
+
 ## Tests
 
 Run the headless suite with `luajit tests/run.lua`. GitHub Actions runs it on pull requests and gates the bundle jobs on it.
@@ -28,6 +30,7 @@ The XP build uses LÖVE 0.9.2 because 0.10+ requires OpenGL 2.1. 0.9.2 runs on O
 - Move: arrows, WASD, or numpad (numpad diagonals supported).
 - Hold a movement key to repeat: 0.24s initial delay, then 0.10s per step.
 - `?` (or `/`) overlays a red arrow between the player and the next cell for the next few steps.
+- `t` toggles the light and dark palettes; the game starts in light mode.
 - Walking over hair ties, bookmarks, cold drinks, crumbs, chargers, homework, library cards, folded maps, and other clutter shows a short description. Sticky notes each get one randomly chosen message. Nothing can be collected.
 - A librarian (`L`) stays in the room where she starts. Enter her room and she walks toward you, trying to run into you; when she bumps into you or you bump into her, the log says: Librarian: "Ssh!"
 - In the menu, press `s`/`l` (or left/right) for small or large levels; enter digits for a seed. Enter starts, Esc quits, Esc in-game returns to the menu. Small is 48x30; large is 96x60.

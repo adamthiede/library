@@ -2,13 +2,13 @@ local Renderer = {}
 local Tiles = require("src.world.tiles")
 local Theme = require("src.ui.theme")
 
-local BACKGROUND = { 1, 0.99, 0.96 }
-
 local function faded(color)
+    local c = Theme.adapt(color)
+    local background = Theme.color("background")
     return {
-        color[1] * 0.45 + BACKGROUND[1] * 0.55,
-        color[2] * 0.45 + BACKGROUND[2] * 0.55,
-        color[3] * 0.45 + BACKGROUND[3] * 0.55,
+        c[1] * 0.45 + background[1] * 0.55,
+        c[2] * 0.45 + background[2] * 0.55,
+        c[3] * 0.45 + background[3] * 0.55,
     }
 end
 
@@ -20,7 +20,7 @@ local function drawHintArrow(cx, cy, angle)
     local leftX, leftY = baseX + px * 4, baseY + py * 4
     local rightX, rightY = baseX - px * 4, baseY - py * 4
 
-    love.graphics.setColor(0.85, 0.12, 0.1)
+    love.graphics.setColor(Theme.color("hint"))
     love.graphics.polygon("fill", tipX, tipY, leftX, leftY, rightX, rightY)
     love.graphics.setLineWidth(2)
     love.graphics.line(baseX, baseY, cx - fx * 8, cy - fy * 8)
@@ -48,7 +48,8 @@ function Renderer.drawWorld(ctx)
             local index = grid:index(x, y)
             if ctx.level.explored[index] then
                 local def = Tiles.get(grid:get(x, y))
-                local color = ctx.level.visible[index] and def.color or faded(def.color)
+                local color = ctx.level.visible[index] and Theme.adapt(def.color)
+                    or faded(def.color)
                 love.graphics.setColor(color)
                 love.graphics.print(def.glyph, (x - 1) * Theme.tile + 5, (y - 1) * Theme.tile + 1)
             end
@@ -57,7 +58,7 @@ function Renderer.drawWorld(ctx)
 
     for _, object in ipairs(ctx.level.scenery) do
         if ctx.level:isVisible(object.x, object.y) then
-            love.graphics.setColor(object.def.color)
+            love.graphics.setColor(Theme.adapt(object.def.color))
             love.graphics.print(object.def.glyph,
                 (object.x - 1) * Theme.tile + 5, (object.y - 1) * Theme.tile + 1)
         end
@@ -65,18 +66,18 @@ function Renderer.drawWorld(ctx)
 
     local goal = ctx.level.goal
     if ctx.level:isVisible(goal.x, goal.y) then
-        love.graphics.setColor(0.78, 0.32, 0.05)
+        love.graphics.setColor(Theme.color("goal"))
         love.graphics.print("*", (goal.x - 1) * Theme.tile + 17, (goal.y - 1) * Theme.tile - 2)
     end
 
     local librarian = ctx.level.librarian
     if librarian and ctx.level:isVisible(librarian.x, librarian.y) then
-        love.graphics.setColor(librarian.color)
+        love.graphics.setColor(Theme.adapt(librarian.color))
         love.graphics.print(librarian.glyph,
             (librarian.x - 1) * Theme.tile + 5, (librarian.y - 1) * Theme.tile + 1)
     end
 
-    love.graphics.setColor(ctx.player.color)
+    love.graphics.setColor(Theme.adapt(ctx.player.color))
     love.graphics.print(ctx.player.glyph,
         (ctx.player.x - 1) * Theme.tile + 5, (ctx.player.y - 1) * Theme.tile + 1)
 
@@ -92,7 +93,7 @@ function Renderer.drawWorld(ctx)
     end
 
     love.graphics.pop()
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(Theme.color("white"))
 end
 
 return Renderer

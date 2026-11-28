@@ -1,14 +1,15 @@
 local Victory = {}
 local centered = require("src.ui.centered").draw
+local Theme = require("src.ui.theme")
 
 function Victory:draw(ctx)
-	love.graphics.clear(1, 0.98, 0.88)
-	centered("You found", ctx.fontTitle, 120, { 0.58, 0.16, 0.36 })
+	love.graphics.clear(Theme.color("victoryBackground"))
+	centered("You found", ctx.fontTitle, 120, Theme.color("victoryTitle"))
 	centered(ctx.book.title .. " by " .. ctx.book.author, ctx.font, 210)
 	centered("Found on floor " .. ctx.floor .. ".", ctx.fontSmall, 290)
 	centered("Seed: " .. ctx.seed, ctx.fontSmall, 320)
-	centered("restart game: r  |  menu: Esc", ctx.font, 390, { 0.08, 0.35, 0.14 })
-	love.graphics.setColor(1, 1, 1)
+	centered("restart game: r  |  menu: Esc", ctx.font, 390, Theme.color("success"))
+	love.graphics.setColor(Theme.color("white"))
 end
 
 function Victory:keypressed(ctx, states, key)
