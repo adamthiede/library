@@ -10,6 +10,10 @@ Install Love2D 11.4, then from this directory:
 love .
 ```
 
+## Tests
+
+Run the headless suite with `luajit tests/run.lua`. GitHub Actions runs it on pull requests and gates the bundle jobs on it.
+
 ## Downloads
 
 GitHub Actions builds fused bundles for Linux (x86_64), macOS (arm64), and Windows (x86_64, plus a Windows XP x86 build on LÖVE 0.9.2). Bundles are attached to each published release; pull requests expose them as workflow artifacts. Linux bundles are `tar.gz` archives containing a `run.sh` launcher.
