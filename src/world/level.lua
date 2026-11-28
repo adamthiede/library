@@ -72,7 +72,7 @@ function Level:placeLibrarian()
             and not (x == self.entry.x and y == self.entry.y)
             and not (x == self.goal.x and y == self.goal.y)
             and not self:sceneryAt(x, y) then
-            self.librarian = Librarian.new(x, y, rng)
+            self.librarian = Librarian.new(x, y, rng, room)
             return
         end
     end
@@ -80,7 +80,7 @@ function Level:placeLibrarian()
         if self:isWalkable(spot.x, spot.y)
             and not (spot.x == self.goal.x and spot.y == self.goal.y)
             and not self:sceneryAt(spot.x, spot.y) then
-            self.librarian = Librarian.new(spot.x, spot.y, rng)
+            self.librarian = Librarian.new(spot.x, spot.y, rng, self.rooms[1])
             return
         end
     end

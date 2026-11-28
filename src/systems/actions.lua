@@ -41,7 +41,10 @@ function Actions.tryStep(ctx, dx, dy)
     end
 
     player:move(dx, dy)
-    if librarian then librarian:wander(level, player) end
+    if librarian then
+        librarian:notice(player, ctx)
+        librarian:wander(level, player)
+    end
     level:updateFOV(player.x, player.y, player.sight)
 
     if ctx.hintSteps and ctx.hintSteps > 0 then

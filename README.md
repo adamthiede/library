@@ -25,7 +25,7 @@ The XP build uses LÖVE 0.9.2 because 0.10+ requires OpenGL 2.1. 0.9.2 runs on O
 - Hold a movement key to repeat: 0.24s initial delay, then 0.10s per step.
 - `?` (or `/`) overlays a red arrow between the player and the next cell for the next few steps.
 - Walking over hair ties, bookmarks, cold drinks, crumbs, chargers, homework, library cards, folded maps, and other clutter shows a short description. Sticky notes each get one randomly chosen message. Nothing can be collected.
-- A librarian (`L`) wanders each floor. Bump into her and the log says: Librarian: "Ssh!"
+- A librarian (`L`) stays in the room where she starts. Enter her room and she calls out and walks toward you; bump into her and the log says: Librarian: "Ssh!"
 - In the menu, press `s`/`l` (or left/right) for small or large levels; enter digits for a seed. Enter starts, Esc quits, Esc in-game returns to the menu. Small is 48x30; large is 96x60.
 - `R` on the victory screen starts another hunt.
 
